@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBISTZU | The 2026 Portfolio Exhibit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Montserrat:wght@100;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #030303;
+            --gold: #d4af37;
+            --white: #ffffff;
+            --ease: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            height: 100vh; width: 100vw;
+            overflow: hidden;
+        }
+
+        /* --- FILM GRAIN TEXTURE --- */
+        body::after {
+            content: "";
+            position: fixed;
+            top: -100%; left: -100%; width: 300%; height: 300%;
+            background: url('https://upload.wikimedia.org/wikipedia/commons/5/5c/Image_with_unform_noise.png');
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 9999;
+            animation: noise 0.2s infinite;
+        }
+
+        @keyframes noise {
+            0% { transform: translate(0,0); }
+            10% { transform: translate(-5%,-5%); }
+            20% { transform: translate(-10%,5%); }
+            30% { transform: translate(5%,-10%); }
+            100% { transform: translate(0,0); }
+        }
+
+        /* --- CURSOR --- */
+        #cursor {
+            position: fixed; width: 6px; height: 6px;
+            background: var(--gold); border-radius: 50%;
+            pointer-events: none; z-index: 10001;
+        }
+        #cursor-follower {
+            position: fixed; width: 40px; height: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 50%; pointer-events: none; z-index: 10000;
+            transition: transform 0.6s var(--ease);
+        }
+
+        /* --- THE STAGE --- */
+        #stage {
+            display: flex;
+            width: 800vw; /* 8 Slides */
+            height: 100vh;
+            will-change: transform;
+            transition: transform 1.2s var(--ease);
+        }
+
+        .slide {
+            width: 100vw; height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            padding: 60px;
+        }
+
+        .visual-container { position: absolute; inset: 0; z-index: 1; }
+        .main-img {
+            width: 100%; height: 100%;
+            object-fit: cover; opacity: 0.15;
+            filter: grayscale(1);
+            transform: scale(1.15);
+            transition: transform 4s var(--ease), opacity 2s ease;
+        }
+
+        .active .main-img { transform: scale(1); opacity: 0.3; }
+
+        /* --- CONTENT --- */
+        .content { position: relative; z-index: 10; text-align: center; }
+        .title-clip { overflow: hidden; margin-bottom: 10px; }
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 300; font-style: italic;
+            line-height: 0.9; transform: translateY(100%);
+            transition: transform 1s var(--ease);
+        }
+        .active h2 { transform: translateY(0); }
+        .line {
+            width: 0; height: 1px; background: var(--gold);
+            margin: 20px auto; transition: width 1.5s var(--ease) 0.5s;
+        }
+        .active .line { width: 120px; }
+        .sub-text {
+            font-size: 0.7rem; letter-spacing: 8px; 
+            text-transform: uppercase; opacity: 0;
+            transition: opacity 2s ease 0.8s;
+        }
+        .active .sub-text { opacity: 0.5; }
+
+        /* --- UI ELEMENTS --- */
+        .fixed-ui {
+            position: fixed; inset: 0; padding: 50px;
+            display: flex; flex-direction: column;
+            justify-content: space-between;
+            pointer-events: none; z-index: 100;
+        }
+        .logo { font-family: 'Cormorant Garamond', serif; letter-spacing: 12px; font-size: 1.1rem; pointer-events: auto; }
+        .progress-wrap { display: flex; align-items: center; gap: 20px; font-size: 0.6rem; letter-spacing: 4px; }
+        .bar-outer { width: 200px; height: 1px; background: rgba(255,255,255,0.1); position: relative; }
+        .bar-inner { position: absolute; height: 100%; background: var(--gold); width: 12.5%; transition: width 1s var(--ease); }
+
+        /* --- CONTACT GRID --- */
+        .contact-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 100px; text-align: left; max-width: 1100px;
+        }
+        .contact-col h3 { font-family: 'Cormorant Garamond', serif; font-size: 3rem; margin-bottom: 20px; font-style: italic; }
+        .contact-col p { opacity: 0.5; line-height: 2.2; font-weight: 200; letter-spacing: 1px; }
+
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <div class="fixed-ui">
+        <div class="logo">WEBISTZU</div>
+        <div class="progress-wrap">
+            <span id="slide-num">01</span>
+            <div class="bar-outer"><div class="bar-inner" id="bar"></div></div>
+            <span>08</span>
+        </div>
+    </div>
+
+    <div id="stage">
+        <section class="slide active">
+            <div class="visual-container"><img src="https://images.unsplash.com/photo-1518133910546-b6c2fb7d79e3?q=80&w=2070" class="main-img"></div>
+            <div class="content">
+                <div class="title-clip"><h2>Webistzu</h2></div>
+                <div class="line"></div>
+                <div class="sub-text">Volume 01: The Identity</div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="visual-container"><img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?q=80&w=2070" class="main-img"></div>
+            <div class="content">
+                <div class="title-clip"><h2>The Vision</h2></div>
+                <div class="line"></div>
+                <div class="sub-text">Minimalist Excellence</div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="visual-container"><img src="https://images.unsplash.com/photo-1506057585558-8cf8f8d0f3e2?q=80&w=2070" class="main-img"></div>
+            <div class="content">
+                <div class="title-clip"><h2>The Process</h2></div>
+                <div class="line"></div>
+                <div class="sub-text">Strategy Meets Emotion</div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="visual-container"><img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?q=80&w=1976" class="main-img"></div>
+            <div class="content">
+                <div class="title-clip"><h2>Collection</h2></div>
+                <div class="line"></div>
+                <div class="sub-text">Curated Artifacts</div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="visual-container"><img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072" class="main-img"></div>
+            <div class="content">
+                <div class="title-clip"><h2>Technology</h2></div>
+                <div class="line"></div>
+                <div class="sub-text">Digital Craftsmanship</div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="visual-container"><img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2070" class="main-img"></div>
+            <div class="content">
+                <div class="title-clip"><h2>Reach</h2></div>
+                <div class="line"></div>
+                <div class="sub-text">London / Tokyo / New York</div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="visual-container"><img src="https://images.unsplash.com/photo-1515405299443-610c34839a1d?q=80&w=2070" class="main-img"></div>
+            <div class="content">
+                <div class="title-clip"><h2>Philosophy</h2></div>
+                <div class="line"></div>
+                <div class="sub-text">Timeless Aesthetics</div>
+            </div>
+        </section>
+
+        <section class="slide">
+            <div class="contact-grid">
+                <div class="contact-col">
+                    <h3>Get in Touch</h3>
+                    <p>Webistzu is currently accepting private commissions and brand partnerships for the 2026/27 cycle.</p>
+                </div>
+                <div class="contact-col">
+                    <h3>Contact</h3>
+                    <p>studio@webistzu.com<br>@webistzu_art<br>+44 20 7946 0958</p>
+                    <div style="margin-top: 30px; color: var(--gold); font-size: 0.6rem; letter-spacing: 4px;">ESTABLISHED 2026</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const stage = document.getElementById('stage');
+        const bar = document.getElementById('bar');
+        const num = document.getElementById('slide-num');
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        const slides = document.querySelectorAll('.slide');
+
+        let current = 0;
+        let isMoving = false;
+        const totalSlides = 8;
+
+        function navigate(dir) {
+            if (isMoving) return;
+            if (dir === 'next' && current < totalSlides - 1) current++;
+            else if (dir === 'prev' && current > 0) current--;
+            else return;
+
+            isMoving = true;
+            stage.style.transform = `translateX(-${current * 100}vw)`;
+            
+            bar.style.width = ((current + 1) / totalSlides * 100) + '%';
+            num.innerText = current < 9 ? `0${current + 1}` : current + 1;
+
+            slides.forEach(s => s.classList.remove('active'));
+            slides[current].classList.add('active');
+
+            setTimeout(() => { isMoving = false; }, 1200);
+        }
+
+        // Mouse Wheel (throttled)
+        window.addEventListener('wheel', e => {
+            if (Math.abs(e.deltaY) > 30) {
+                navigate(e.deltaY > 0 ? 'next' : 'prev');
+            }
+        });
+
+        // Mouse Follower
+        window.addEventListener('mousemove', e => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            setTimeout(() => {
+                follower.style.left = (e.clientX - 20) + 'px';
+                follower.style.top = (e.clientY - 20) + 'px';
+            }, 80);
+        });
+
+        // Swipe Support
+        let startX = 0;
+        window.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+        window.addEventListener('touchend', e => {
+            let endX = e.changedTouches[0].clientX;
+            if (startX - endX > 80) navigate('next');
+            if (startX - endX < -80) navigate('prev');
+        });
+    </script>
+</body>
+</html>
